@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Secrets / env
+.env
+
+# Runtime artifacts
+*.log
+app.pid
+
+# Installed monitoring/perf tool binaries (installed locally, not part of source)
+monitoring/bin/
+performance/bin/
+
+# Generated results/reports
+performance/results/
+quality/reports/
+monitoring/reports/
+reports/

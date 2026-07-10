@@ -1,0 +1,8 @@
+.venv
+.env
+__pycache__
+**/__pycache__
+.pytest_cache
+.git
+quality/reports
+performance/results
