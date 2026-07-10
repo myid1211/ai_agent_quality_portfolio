@@ -3,6 +3,21 @@
 __pycache__
 **/__pycache__
 .pytest_cache
+.coverage
 .git
+.claude
+
+# Runtime artifacts
+*.log
+app.pid
+
+# Installed monitoring/perf tool binaries (not needed inside the container;
+# prometheus/grafana run as separate images, k6 is a local load-test client)
+monitoring/bin
+performance/bin
+
+# Generated results/reports
 quality/reports
 performance/results
+monitoring/reports
+reports

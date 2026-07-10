@@ -187,6 +187,38 @@ Prometheus/Grafana 연결에 실패해도(둘 중 하나라도 안 떠 있어도
 중단(fail-fast)되고, AI Judge·k6·운영 모니터링은 크래시가 아닌 이상(점수 미달,
 임계값 미달, 연결 실패 등) 중단 없이 리포트에만 기록됩니다.
 
+## 배포 현황
+
+- **실제 배포(Render)**: FastAPI 앱만 퍼블릭으로 배포되어 있습니다.
+  → https://ai-agent-quality-portfolio.onrender.com/docs
+- **로컬에서만 검증**: Prometheus/Grafana 모니터링 스택은 무료 PaaS의 리소스·영속성
+  제약(디스크 필요, 다중 서비스 비용 등) 때문에 상시 배포하지 않고, `docker compose up`
+  (6번 항목)으로 로컬에서 app+Prometheus+Grafana 통합 동작을 확인했습니다. 아래는 그
+  확인 화면입니다.
+
+## 로컬 모니터링 스택 스크린샷
+
+`docker compose up` 또는 로컬 바이너리 실행(7번 항목) 후 아래 화면들로 정상 동작을
+확인했습니다. (이미지는 `docs/images/`에 저장 후 아래 경로에 연결하세요.)
+
+### Prometheus — Targets
+
+`app` 타겟이 `UP` 상태로 정상 스크랩되는 것을 http://localhost:9090/targets 에서 확인.
+
+![Prometheus targets](images/prometheus_targets.png)
+
+### Grafana — Ops Dashboard
+
+요청수/에러율/응답시간(p95) 등 실시간 지표. (대시보드 5종 목록은 9번 항목 참고)
+
+![Grafana Ops Dashboard](images/grafana_ops_dashboard.png)
+
+### Grafana — 알림 규칙
+
+`Chat High Latency p95`(응답시간 p95 > 1초) 알림이 부하 테스트(k6) 중 트리거되는 것을 확인.
+
+![Grafana Alert](images/grafana_alert.png)
+
 ## 관련 문서
 - [test_plan.md](test_plan.md) — 테스트 전략과 커버리지
 - [defect_report.md](defect_report.md) — 개발 중 발견된 결함 기록
